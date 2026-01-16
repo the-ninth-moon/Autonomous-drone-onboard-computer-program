@@ -8,7 +8,7 @@
 #include "drone_server_bridge/udp_manager.h"
 
 // 配置默认参数
-const std::string DEFAULT_SERVER_HOST = "101.132.172.117";
+const std::string DEFAULT_SERVER_HOST = "127.0.0.1";
 const int DEFAULT_SERVER_PORT = 8081;
 const std::string DEFAULT_CLIENT_ID = "airsim_sim_px4";
 
