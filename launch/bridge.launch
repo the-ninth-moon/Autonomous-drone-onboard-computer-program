@@ -1,0 +1,55 @@
+<launch>
+    <arg name="server_ip"     default="101.132.172.117" />
+    <arg name="udp_port"      default="8081" />
+    <arg name="rtmp_port"     default="1935" />
+    <arg name="app_name"      default="live" />
+    <arg name="stream_id"     default="airsim_px4_sim" />
+
+    <arg name="camera_topic"  default="/camera_node/image_raw" />
+    <arg name="flight_mode"   default="px4" />
+    <arg name="connection_url" default="udp://:14540" />
+    
+    <arg name="video_bitrate" default="2000000" />
+    
+    <arg name="gop_size"      default="30" />
+
+    <arg name="cmd_topic"     default="/drone/cmd" />
+    <arg name="px4_namespace" default="/mavros" />
+    <arg name="velocity_frame" default="base_link" />
+    <arg name="publish_unstamped_velocity" default="true" />
+    <arg name="publish_manual_override" default="true" />
+    <arg name="manual_scale_xy" default="400.0" />
+    <arg name="manual_scale_z" default="500.0" />
+    <arg name="manual_scale_yaw" default="400.0" />
+    <arg name="manual_z_trim" default="500.0" />
+
+
+    <node pkg="drone_server_bridge" type="bridge_node" name="bridge_node" output="screen">
+        <param name="server_ip" value="$(arg server_ip)" />
+        <param name="server_port" value="$(arg udp_port)" />
+        <param name="udp_port" value="$(arg udp_port)" />
+        <param name="client_id" value="$(arg stream_id)" />
+        
+        <param name="rtmp_url" value="rtmp://$(arg server_ip):$(arg rtmp_port)/$(arg app_name)/$(arg stream_id)" />
+
+        <param name="video_bitrate" value="$(arg video_bitrate)" />
+        <param name="gop_size"      value="$(arg gop_size)" />
+        <param name="camera_topic"  value="$(arg camera_topic)" />
+        <param name="command_topic" value="$(arg cmd_topic)" />
+        <param name="flight_mode"   value="$(arg flight_mode)" />
+        <param name="connection_url" value="$(arg connection_url)" />
+        <param name="px4_namespace" value="$(arg px4_namespace)" />
+        <param name="velocity_frame" value="$(arg velocity_frame)" />
+        <param name="publish_unstamped_velocity" value="$(arg publish_unstamped_velocity)" />
+        <param name="publish_manual_override" value="$(arg publish_manual_override)" />
+        <param name="manual_scale_xy" value="$(arg manual_scale_xy)" />
+        <param name="manual_scale_z" value="$(arg manual_scale_z)" />
+        <param name="manual_scale_yaw" value="$(arg manual_scale_yaw)" />
+        <param name="manual_z_trim" value="$(arg manual_z_trim)" />
+
+        <remap from="/camera_node/image_raw" to="$(arg camera_topic)" />
+
+        <remap from="/drone/cmd" to="$(arg cmd_topic)" />
+
+    </node>
+</launch>
